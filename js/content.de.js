@@ -33,7 +33,7 @@ const CONTENT_DE = {
     email: "quan.lm.tran@gmail.com",
     emailOpensIn: "gmail",
     photo: "assets/profile.jpg",
-    cv: "assets/CV_Quan_Tran.pdf?v=2026-12-23b",
+    cv: "assets/CV_Quan_Tran.pdf?v=2026-12-23c",
 
     links: [
       { label: "GitHub",   url: "https://github.com/quantranle" },

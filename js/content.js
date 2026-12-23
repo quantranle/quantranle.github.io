@@ -59,7 +59,7 @@ const CONTENT = {
 
     // To add a "CV" button: copy your CV into the assets folder and write
     // its path here, for example "assets/CV_Quan_Tran.pdf".
-    cv: "assets/CV_Quan_Tran.pdf?v=2026-12-23b",
+    cv: "assets/CV_Quan_Tran.pdf?v=2026-12-23c",
 
     links: [
       { label: "GitHub",   url: "https://github.com/quantranle" },
