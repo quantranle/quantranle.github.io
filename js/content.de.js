@@ -160,7 +160,84 @@ const CONTENT_DE = {
       images: [],
     },
     {
+      title: "Faster Physics",
+      category: "KI & Software",
+      featured: false,
+      context: "START Hack League Munich 2026 · Feyer-Challenge · TUM Audimax",
+      period: "Nov. 2026",
+      summary:
+        "Ein optischer Physik-Simulator, bei gleicher Physik 8,5-mal schneller gemacht, in einem Hackathon an einem Wochenende. Mein Teil: ein schnelleres Setup, dünnbesetzte Matrizen und ein eigener Löser.",
+      points: [
+        "Den Aufbau des Simulators neu geschrieben (1,06 s auf 0,08 s auf meinem Laptop) und nur noch die Werte der großen Matrizen gespeichert, die nicht null sind.",
+        "Einen Sparse-LU-Löser mit eigenem Gradienten entwickelt: Der Vorwärtslauf ging auf meinem Laptop von etwa 4 s auf 0,27 s.",
+        "Einen Fehler behoben, der ungültige Werte erzeugte, den größten Teil der Dokumentation geschrieben und das Ergebnis mit meinem Team im Pitch präsentiert.",
+      ],
+      tags: ["Python", "JAX", "NumPy", "SciPy", "Dünnbesetzte Matrizen", "Profiling"],
+      links: [
+        { label: "GitHub", url: "https://github.com/YuechenWang331/START_Hack_Munich_2026_Feyer_Faster_Physics" },
+      ],
+      images: [],
+
+      cover: { src: "assets/projects/start-hack-munich/pitch.jpg", caption: "Unser Team beim Pitch auf dem START Hack Munich 2026" },
+
+      story: {
+        facts: [
+          { label: "Team", value: "Silly Entropy, 5 Personen" },
+          { label: "Datum", value: "21.–22. Nov. 2026" },
+          { label: "Challenge", value: "Feyer: einen Physik-Simulator beschleunigen" },
+          { label: "Tools", value: "Python, JAX, NumPy, SciPy, Git, Claude" },
+        ],
+        chapters: [
+          {
+            heading: "Die Aufgabe",
+            text: [
+              "Differometor ist ein Open-Source-Simulator für optische Systeme wie Gravitationswellendetektoren. Die Firma Feyer wollte, dass wir ihn so schnell wie möglich machen, ohne die Physik zu ändern.",
+              "Gemessen wurde ein kompletter erster Lauf auf einem CPU-Kern: Importe, Setup, Kompilierung, Simulation und Gradienten. Der letzte Test nutzte einen anderen optischen Aufbau. Deshalb konnten wir den Code nicht für ein einzelnes Beispiel anpassen.",
+            ],
+            images: [],
+          },
+          {
+            heading: "Warum er langsam war",
+            text: [
+              "Etwa die Hälfte der Zeit brauchte das Kompilieren, also noch bevor Physik berechnet wurde.",
+              "Außerdem löste der Simulator bei jeder der 101 Frequenzen Systeme mit 751 × 751 Werten, als wäre jeder Wert wichtig. Tatsächlich sind etwa 99,7 % davon null.",
+            ],
+            images: [],
+          },
+          {
+            heading: "Mein Beitrag",
+            text: [
+              "Zuerst habe ich Werkzeuge geschrieben, die alten und neuen Code an 11 optischen Aufbauten vergleichen. So konnten wir sehen, dass die Ergebnisse gleich bleiben. Danach habe ich jede Phase gemessen, um die langsamen Teile zu finden.",
+              "Ich habe den Aufbau neu geschrieben und ähnliche Aufrufe zusammengefasst, damit der Compiler weniger Arbeit hat. Dann habe ich die Matrizen so geändert, dass sie nur Werte speichern, die nicht null sind, und einen passenden Löser mit eigener Gradientenberechnung entwickelt. Auf meinem Laptop ging der Vorwärtslauf von etwa 4 s auf 0,27 s.",
+              "Außerdem habe ich einen Fehler bei der Totalreflexion behoben, der ungültige Werte erzeugte und den Löser abstürzen lassen konnte.",
+            ],
+            images: [],
+          },
+          {
+            heading: "Das Ergebnis",
+            text: [
+              "Im offiziellen Test brauchte unsere Version 3,5 s statt 30,0 s, war also 8,5-mal schneller. Der größte Fehler bei der Empfindlichkeit war 5,4e-6 und lag damit unter der Grenze von 1e-5.",
+              "Am Ende haben wir unsere Lösung im Pitch präsentiert.",
+            ],
+            images: [
+              { src: "assets/projects/start-hack-munich/pitch.jpg", caption: "Präsentation unserer Lösung im Pitch" },
+              { src: "assets/projects/start-hack-munich/team-photo.jpg", caption: "Beim START Hack Munich 2026" },
+            ],
+          },
+          {
+            heading: "Was ich gelernt habe",
+            text: [
+              "Wir haben nicht gewonnen. Das schnellste Team brauchte nur 0,098 s. Bei uns waren etwa 2,2 s von 3,5 s noch Kompilierung, bei den anderen Lösungen war keine Kompilierzeit sichtbar.",
+              "Meine Lektion: Wenn ein Programm nur einmal läuft, ist die Kompilierzeit genauso wichtig wie die Rechenzeit. Beim nächsten Mal würde ich zuerst das Framework hinterfragen, bevor ich den Code darin optimiere.",
+            ],
+            images: [],
+          },
+        ],
+      },
+    },
+    {
       title: "Umgebungssensor für ein elektrisches Go-Kart",
+      slug: "environmental-sensor-for-an-electric-go-cart",
       category: "Embedded & Hardware",
       featured: false,
       context: "Bachelorarbeit · Hochschule Rhein-Waal",
@@ -177,9 +254,88 @@ const CONTENT_DE = {
       ],
       tags: ["LiDAR", "Arduino", "UART", "C++", "Python", "3D-Druck"],
       links: [],
-      images: [
-        { src: "assets/projects/go-cart-lidar/electric-go-cart.jpg", caption: "Das elektrische Go-Kart der Hochschule Rhein-Waal" },
-      ],
+      images: [],
+
+      cover: { src: "assets/projects/go-cart-lidar/electric-go-cart.jpg", caption: "Das elektrische Go-Kart der Hochschule Rhein-Waal" },
+
+      story: {
+        facts: [
+          { label: "Art", value: "Bachelorarbeit" },
+          { label: "Dauer", value: "Mai 2026 – Aug. 2026" },
+          { label: "Hardware", value: "Benewake TF02-Pro LiDAR, Arduino CAN Board (ATmega2560)" },
+          { label: "Tools", value: "PlatformIO, Python, Matplotlib, Tinkercad, 3D-Drucker" },
+        ],
+        chapters: [
+          {
+            heading: "Warum 30 Meter",
+            text: [
+              "Bei einer angenommenen Höchstgeschwindigkeit von 50 km/h legt das Go-Kart etwa 14 m pro Sekunde zurück. Eine Person braucht 1 bis 2 Sekunden, um zu reagieren. Das Go-Kart fährt also 14 bis 28 m, bevor es überhaupt langsamer wird. Deshalb muss der Sensor etwa 30 m weit sehen.",
+              "Das Ziel war eine Abstandsmessung in Echtzeit für die Überwachung und für künftige Sicherheitsfunktionen. Automatisches Bremsen und autonomes Fahren waren nicht Teil der Arbeit.",
+            ],
+            images: [],
+          },
+          {
+            heading: "Auswahl des Sensors",
+            text: [
+              "Ich habe fünf Technologien verglichen: Ultraschall, Infrarot, Radar, Einpunkt-LiDAR und scannendes LiDAR. Ultraschall und Infrarot reichen nicht weit genug. Radar und scannendes LiDAR brauchen deutlich mehr Signalverarbeitung und Software.",
+              "Ich habe den Einpunkt-LiDAR Benewake TF02-Pro gewählt, weil er Reichweite und Aufwand am besten verbindet. Er misst bis zu 40 m bei hellen Zielen und liefert 100 Messungen pro Sekunde. Bei dunklen Zielen sinkt die Reichweite auf etwa 13,5 m.",
+            ],
+            images: [],
+          },
+          {
+            heading: "So funktioniert es",
+            text: [
+              "Der Sensor sendet seine Messwerte über UART an das Arduino CAN Board auf dem Go-Kart. Meine C++-Firmware erkennt den Anfang jedes 9-Byte-Datenpakets, prüft die Prüfsumme und verwirft fehlerhafte Pakete. Gültige Messwerte bekommen einen Zeitstempel und gehen über USB an einen Laptop.",
+              "Bevor ich etwas am Go-Kart eingebaut habe, habe ich Sensor und Board auf dem Tisch getestet.",
+            ],
+            images: [
+              { src: "assets/projects/go-cart-lidar/system-architecture.jpg", caption: "Systemarchitektur: grüne Pfeile zeigen Daten, rote Pfeile die Stromversorgung", wide: true },
+              { src: "assets/projects/go-cart-lidar/bench-test.jpg", caption: "Test des TF02-Pro mit dem Arduino CAN Board auf dem Tisch" },
+            ],
+          },
+          {
+            heading: "Konstruktion der Halterung",
+            text: [
+              "Das vordere Aluminiumprofil des Go-Karts ist schräg, aber der Sensor muss geradeaus messen. Deshalb habe ich in Tinkercad einen Block mit einem Winkel von 120° konstruiert und zwei Stück aus PLA 3D-gedruckt, einen für jede Seite des Sensors.",
+              "Die Blöcke sind mit Schrauben und Nutensteinen im Profil befestigt. So lässt sich die Halterung abnehmen, ohne den Sensor oder das Go-Kart zu verändern.",
+            ],
+            images: [
+              { src: "assets/projects/go-cart-lidar/mount-cad.jpg", caption: "Der Halteblock in Tinkercad" },
+              { src: "assets/projects/go-cart-lidar/printed-block.jpg", caption: "Der 3D-gedruckte Block aus PLA" },
+              { src: "assets/projects/go-cart-lidar/mounting-blocks-on-profile.jpg", caption: "Beide Blöcke am vorderen Profil" },
+              { src: "assets/projects/go-cart-lidar/sensor-mounted-front.jpg", caption: "Der Sensor am Go-Kart" },
+              { src: "assets/projects/go-cart-lidar/sensor-mounted-side.jpg", caption: "Seitenansicht: Der Sensor zeigt geradeaus" },
+            ],
+          },
+          {
+            heading: "Live-Anzeige und Aufzeichnung",
+            text: [
+              "Auf dem Laptop liest eine Python-App die Daten mit pySerial. Sie zeigt den aktuellen Abstand im Terminal, zeichnet Abstand und Signalstärke live mit Matplotlib und speichert jede gültige Messung in einer CSV-Datei.",
+            ],
+            images: [
+              { src: "assets/projects/go-cart-lidar/live-plots.jpg", caption: "Live-Diagramme von Abstand und Signalstärke" },
+            ],
+          },
+          {
+            heading: "Tests von 10 cm bis 40 m",
+            text: [
+              "Ich habe 15 Abstände von 10 cm bis 40 m gegen eine flache weiße Wand gemessen. Alle 15 Messwerte lagen innerhalb der Genauigkeit laut Datenblatt. Bei den geforderten 30 m zeigte das System 30,24 m an: 24 cm Abweichung bei erlaubten ±30 cm. Die größte Abweichung war 29 cm bei 40 m.",
+              "Das war ein technischer Vergleich, keine Kalibrierung: Ich habe pro Abstand einen stabilen Messwert genommen und ein Maßband als Referenz benutzt.",
+            ],
+            images: [
+              { src: "assets/projects/go-cart-lidar/accuracy-results.jpg", caption: "Gemessene Abweichung im Vergleich zur Toleranz laut Datenblatt", wide: true },
+            ],
+          },
+          {
+            heading: "Wie es weitergeht",
+            text: [
+              "Alle Tests fanden im Stand statt, weil die Batterie des Go-Karts während der Arbeit defekt war. Der nächste Schritt sind Fahrtests mit Vibrationen und bewegten Zielen.",
+              "Danach könnten die Messwerte auf den CAN-Bus des Go-Karts gehen. Mehrere Sensoren oder ein scannendes LiDAR könnten einen größeren Bereich vor dem Go-Kart abdecken, weil ein einzelner Strahl nur einen kleinen Punkt sieht.",
+            ],
+            images: [],
+          },
+        ],
+      },
     },
     {
       title: "Mouth Detector",

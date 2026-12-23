@@ -237,6 +237,82 @@ const CONTENT = {
       images: [],
     },
     {
+      title: "Faster Physics",
+      category: "AI & Software",
+      featured: false,
+      context: "START Hack League Munich 2026 · Feyer Challenge · TUM Audimax",
+      period: "Nov 2026",
+      summary:
+        "An optical physics simulator made 8.5 times faster with the same physics, in a weekend hackathon. My part: a faster setup, sparse matrices and a custom sparse solver.",
+      points: [
+        "Rewrote the build step of the simulator (1.06 s to 0.08 s on my laptop) and stored only the non-zero values of its large matrices.",
+        "Developed a sparse LU solver with a custom gradient: the forward run went from about 4 s to 0.27 s on my laptop.",
+        "Fixed a bug that produced invalid values, wrote most of the documentation, and presented the result in the pitch with my teammates.",
+      ],
+      tags: ["Python", "JAX", "NumPy", "SciPy", "Sparse matrices", "Profiling"],
+      links: [
+        { label: "GitHub", url: "https://github.com/YuechenWang331/START_Hack_Munich_2026_Feyer_Faster_Physics" },
+      ],
+      images: [],
+
+      cover: { src: "assets/projects/start-hack-munich/pitch.jpg", caption: "Our team during the pitch at START Hack Munich 2026" },
+
+      story: {
+        facts: [
+          { label: "Team", value: "Silly Entropy, 5 people" },
+          { label: "Date", value: "21–22 Nov 2026" },
+          { label: "Challenge", value: "Feyer: make a physics simulator faster" },
+          { label: "Tools", value: "Python, JAX, NumPy, SciPy, Git, Claude" },
+        ],
+        chapters: [
+          {
+            heading: "The challenge",
+            text: [
+              "Differometor is an open-source simulator for optical systems such as gravitational-wave detectors. The company Feyer asked us to make it as fast as possible without changing the physics.",
+              "The timer covered one complete first run on one CPU core: imports, setup, compilation, simulation and gradients. The final test used a different optical setup, so we could not tune the code for one example.",
+            ],
+            images: [],
+          },
+          {
+            heading: "Why it was slow",
+            text: [
+              "About half of the time went into compiling the program, before any physics was calculated.",
+              "The simulator also solved systems of 751 × 751 values at each of 101 frequencies as if every value mattered. In fact, about 99.7% of them are zero.",
+            ],
+            images: [],
+          },
+          {
+            heading: "What I worked on",
+            text: [
+              "I first wrote tools that compare the old and the new code on 11 optical setups, so we could see that the results stayed the same. Then I measured each phase to find the slow parts.",
+              "I rewrote the build step and grouped similar component calls, which gives the compiler less work. Then I changed the matrices to store only non-zero values, and developed a sparse solver with its own gradient calculation. On my laptop, the forward run went from about 4 s to 0.27 s.",
+              "I also fixed a bug with total internal reflection that produced invalid values and could crash the solver.",
+            ],
+            images: [],
+          },
+          {
+            heading: "The result",
+            text: [
+              "In the official test, our version needed 3.5 s instead of 30.0 s: 8.5 times faster. The largest sensitivity error was 5.4e-6, below the limit of 1e-5.",
+              "At the end, we presented our solution in the pitch.",
+            ],
+            images: [
+              { src: "assets/projects/start-hack-munich/pitch.jpg", caption: "Presenting our solution in the pitch" },
+              { src: "assets/projects/start-hack-munich/team-photo.jpg", caption: "At START Hack Munich 2026" },
+            ],
+          },
+          {
+            heading: "What I learned",
+            text: [
+              "We did not win. The fastest team needed only 0.098 s. About 2.2 s of our 3.5 s was still compilation, and the other solutions showed no visible compilation time.",
+              "My lesson: for a program that runs only once, compile time matters as much as calculation time. Next time I would question the framework first, before I optimize the code inside it.",
+            ],
+            images: [],
+          },
+        ],
+      },
+    },
+    {
       title: "Environmental Sensor for an Electric Go-Cart",
       category: "Embedded & Hardware",
       featured: false,
@@ -254,9 +330,88 @@ const CONTENT = {
       ],
       tags: ["LiDAR", "Arduino", "UART", "C++", "Python", "3D printing"],
       links: [],
-      images: [
-        { src: "assets/projects/go-cart-lidar/electric-go-cart.jpg", caption: "The Electric Go-Cart at Rhine-Waal University" },
-      ],
+      images: [],
+
+      cover: { src: "assets/projects/go-cart-lidar/electric-go-cart.jpg", caption: "The Electric Go-Cart at Rhine-Waal University" },
+
+      story: {
+        facts: [
+          { label: "Type", value: "Bachelor's thesis" },
+          { label: "Duration", value: "May 2026 – Aug 2026" },
+          { label: "Hardware", value: "Benewake TF02-Pro LiDAR, Arduino CAN Board (ATmega2560)" },
+          { label: "Tools", value: "PlatformIO, Python, Matplotlib, Tinkercad, 3D printer" },
+        ],
+        chapters: [
+          {
+            heading: "Why 30 meters",
+            text: [
+              "At an assumed top speed of 50 km/h, the go-cart covers about 14 m every second. A driver needs 1 to 2 seconds to react, so the cart travels 14 to 28 m before it even starts to slow down. The sensor therefore has to see about 30 m ahead.",
+              "The goal was a real-time distance reading for monitoring and future safety functions. Automatic braking and autonomous driving were not part of the thesis.",
+            ],
+            images: [],
+          },
+          {
+            heading: "Choosing the sensor",
+            text: [
+              "I compared five technologies: ultrasonic, infrared, radar, single-point LiDAR and scanning LiDAR. Ultrasonic and infrared sensors do not reach far enough. Radar and scanning LiDAR need much more signal processing and software.",
+              "I chose the Benewake TF02-Pro, a single-point LiDAR, as the best balance of range and integration effort. It reaches up to 40 m on bright targets and sends 100 readings per second. On dark targets the range drops to about 13.5 m.",
+            ],
+            images: [],
+          },
+          {
+            heading: "How it works",
+            text: [
+              "The sensor sends its readings over UART to the Arduino CAN Board on the go-cart. My C++ firmware finds the start of each 9-byte frame, checks the checksum and rejects damaged frames. Valid readings get a timestamp and go over USB to a laptop.",
+              "Before installing anything on the cart, I tested the sensor and the board on the bench.",
+            ],
+            images: [
+              { src: "assets/projects/go-cart-lidar/system-architecture.jpg", caption: "System architecture: green arrows show data, red arrows show power", wide: true },
+              { src: "assets/projects/go-cart-lidar/bench-test.jpg", caption: "Bench test of the TF02-Pro with the Arduino CAN Board" },
+            ],
+          },
+          {
+            heading: "Designing the mount",
+            text: [
+              "The front aluminum profile of the go-cart is inclined, but the sensor has to look straight ahead. I designed a block with a 120° angle in Tinkercad and 3D-printed two of them in PLA, one for each side of the sensor.",
+              "The blocks are held in the slot of the profile with screws and sliding nuts, so the mount can be removed without changing the sensor or the cart.",
+            ],
+            images: [
+              { src: "assets/projects/go-cart-lidar/mount-cad.jpg", caption: "The mounting block in Tinkercad" },
+              { src: "assets/projects/go-cart-lidar/printed-block.jpg", caption: "The 3D-printed PLA block" },
+              { src: "assets/projects/go-cart-lidar/mounting-blocks-on-profile.jpg", caption: "Both blocks on the front profile" },
+              { src: "assets/projects/go-cart-lidar/sensor-mounted-front.jpg", caption: "The sensor installed on the go-cart" },
+              { src: "assets/projects/go-cart-lidar/sensor-mounted-side.jpg", caption: "Side view: the sensor points straight ahead" },
+            ],
+          },
+          {
+            heading: "Live display and logging",
+            text: [
+              "On the laptop, a Python app reads the data with pySerial. It shows the latest distance in the terminal, draws live plots of distance and signal strength with Matplotlib, and saves every valid reading to a CSV file.",
+            ],
+            images: [
+              { src: "assets/projects/go-cart-lidar/live-plots.jpg", caption: "Live plots of distance and signal strength" },
+            ],
+          },
+          {
+            heading: "Testing from 10 cm to 40 m",
+            text: [
+              "I measured 15 distances from 10 cm to 40 m against a flat white wall. All 15 readings were within the accuracy given in the datasheet. At the required 30 m, the system showed 30.24 m: 24 cm off, with ±30 cm allowed. The largest deviation was 29 cm at 40 m.",
+              "This was an engineering comparison, not a calibration: I took one stable reading per distance and used a tape measure as the reference.",
+            ],
+            images: [
+              { src: "assets/projects/go-cart-lidar/accuracy-results.jpg", caption: "Measured error compared with the datasheet tolerance", wide: true },
+            ],
+          },
+          {
+            heading: "What comes next",
+            text: [
+              "All tests were done with the cart standing still, because its battery was out of order during the thesis. Driving tests with vibration and moving targets are the next step.",
+              "After that, the readings could go onto the cart's CAN bus. Several sensors or a scanning LiDAR could cover more of the area in front of the cart, because a single beam only sees a narrow spot.",
+            ],
+            images: [],
+          },
+        ],
+      },
     },
     {
       title: "Mouth Detector",
