@@ -59,7 +59,7 @@ const CONTENT = {
 
     // To add a "CV" button: copy your CV into the assets folder and write
     // its path here, for example "assets/CV_Quan_Tran.pdf".
-    cv: "assets/CV_Quan_Tran.pdf?v=2026-12-23c",
+    cv: "assets/CV_Quan_Tran.pdf?v=2026-12-23d",
 
     links: [
       { label: "GitHub",   url: "https://github.com/quantranle" },
@@ -235,6 +235,61 @@ const CONTENT = {
         { label: "GitHub", url: "https://github.com/quantranle/sivihack_hackathon_2026" },
       ],
       images: [],
+
+      cover: { src: "assets/projects/sivihack/team-working.jpg", caption: "Our team at work during SiviHack 2026" },
+
+      story: {
+        facts: [
+          { label: "Team", value: "6 people" },
+          { label: "Event", value: "SiviHack 2026, Frankfurt am Main" },
+          { label: "Challenge", value: "Arctis AI: find the right public tenders" },
+          { label: "Tools", value: "Python, FastAPI, LangGraph, PostgreSQL" },
+        ],
+        chapters: [
+          {
+            heading: "The problem",
+            text: [
+              "A construction company can see about 40 new public tenders every week, but its team may only have time to prepare bids for 3 of them. That is where the name of our project comes from.",
+              "A wrong choice costs weeks of work. A tender can look like a perfect match and still be impossible, for example because the contract is too large, the guarantee is too high or a required reference project is missing.",
+            ],
+            images: [
+              { src: "assets/projects/sivihack/group-photo.jpg", caption: "Group photo at the opening of SiviCamp 2026" },
+            ],
+          },
+          {
+            heading: "Collecting the tenders",
+            text: [
+              "We collected German construction tenders from two public sources: TED, the tender portal of the EU, and oeffentlichevergabe.de. Large tenders can appear on both sites, so the pipeline also finds duplicates.",
+              "It then reads the documents, picks out the points that decide a bid, such as references, construction period, penalties and guarantees, and stores everything in one PostgreSQL database.",
+            ],
+            images: [],
+          },
+          {
+            heading: "Red, yellow or green",
+            text: [
+              "For each tender, the system first searches for the text passages that matter for the company. A language model then checks them against the company's limits.",
+              "A simple rule gives the final color. Green means that no limit is broken. Yellow means that there is a problem, but a realistic solution. Red means that there is a problem without a realistic solution. Each result comes with a reason, so a person can check it.",
+            ],
+            images: [],
+          },
+          {
+            heading: "24 hours, one table",
+            text: [
+              "Six people worked in parallel on data, analysis and the user interface, and merged everything into one prototype. At the end, we presented it to the jury of Arctis AI.",
+            ],
+            images: [
+              { src: "assets/projects/sivihack/team-working.jpg", caption: "Working on the prototype" },
+            ],
+          },
+          {
+            heading: "What was still open",
+            text: [
+              "It was a 24-hour prototype. Some important details are only in attachments that we could not always download, and we did not measure how often the recommendations were right. That would be the first thing to test in a next version.",
+            ],
+            images: [],
+          },
+        ],
+      },
     },
     {
       title: "Faster Physics",

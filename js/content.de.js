@@ -33,7 +33,7 @@ const CONTENT_DE = {
     email: "quan.lm.tran@gmail.com",
     emailOpensIn: "gmail",
     photo: "assets/profile.jpg",
-    cv: "assets/CV_Quan_Tran.pdf?v=2026-12-23c",
+    cv: "assets/CV_Quan_Tran.pdf?v=2026-12-23d",
 
     links: [
       { label: "GitHub",   url: "https://github.com/quantranle" },
@@ -158,6 +158,61 @@ const CONTENT_DE = {
         { label: "GitHub", url: "https://github.com/quantranle/sivihack_hackathon_2026" },
       ],
       images: [],
+
+      cover: { src: "assets/projects/sivihack/team-working.jpg", caption: "Unser Team bei der Arbeit während des SiviHack 2026" },
+
+      story: {
+        facts: [
+          { label: "Team", value: "6 Personen" },
+          { label: "Event", value: "SiviHack 2026, Frankfurt am Main" },
+          { label: "Challenge", value: "Arctis AI: die passenden Ausschreibungen finden" },
+          { label: "Tools", value: "Python, FastAPI, LangGraph, PostgreSQL" },
+        ],
+        chapters: [
+          {
+            heading: "Das Problem",
+            text: [
+              "Ein Bauunternehmen kann jede Woche etwa 40 neue öffentliche Ausschreibungen finden, hat aber vielleicht nur Zeit für 3 Angebote. Daher kommt der Name unseres Projekts.",
+              "Eine falsche Wahl kostet Wochen an Arbeit. Eine Ausschreibung kann perfekt aussehen und trotzdem unmöglich sein, zum Beispiel weil der Auftrag zu groß ist, die Bürgschaft zu hoch ist oder ein verlangtes Referenzprojekt fehlt.",
+            ],
+            images: [
+              { src: "assets/projects/sivihack/group-photo.jpg", caption: "Gruppenfoto bei der Eröffnung des SiviCamp 2026" },
+            ],
+          },
+          {
+            heading: "Ausschreibungen sammeln",
+            text: [
+              "Wir haben deutsche Bauausschreibungen aus zwei öffentlichen Quellen gesammelt: TED, dem Ausschreibungsportal der EU, und oeffentlichevergabe.de. Große Ausschreibungen können auf beiden Seiten stehen. Deshalb erkennt die Pipeline auch Duplikate.",
+              "Danach liest sie die Unterlagen, sucht die entscheidenden Punkte heraus, zum Beispiel Referenzen, Bauzeit, Vertragsstrafen und Bürgschaften, und speichert alles in einer PostgreSQL-Datenbank.",
+            ],
+            images: [],
+          },
+          {
+            heading: "Rot, Gelb oder Grün",
+            text: [
+              "Für jede Ausschreibung sucht das System zuerst die Textstellen, die für das Unternehmen wichtig sind. Dann vergleicht ein Sprachmodell sie mit den Grenzen des Unternehmens.",
+              "Eine einfache Regel bestimmt die Farbe. Grün heißt: Keine Grenze ist verletzt. Gelb heißt: Es gibt ein Problem, aber auch eine realistische Lösung. Rot heißt: Es gibt ein Problem ohne realistische Lösung. Zu jedem Ergebnis gibt es eine Begründung, damit ein Mensch es prüfen kann.",
+            ],
+            images: [],
+          },
+          {
+            heading: "24 Stunden, ein Tisch",
+            text: [
+              "Sechs Personen arbeiteten parallel an Daten, Analyse und Oberfläche und führten alles zu einem Prototyp zusammen. Am Ende haben wir ihn der Jury von Arctis AI präsentiert.",
+            ],
+            images: [
+              { src: "assets/projects/sivihack/team-working.jpg", caption: "Arbeit am Prototyp" },
+            ],
+          },
+          {
+            heading: "Was noch offen war",
+            text: [
+              "Es war ein Prototyp aus 24 Stunden. Einige wichtige Details stehen nur in Anhängen, die wir nicht immer herunterladen konnten, und wir haben nicht gemessen, wie oft die Empfehlungen richtig waren. Das wäre der erste Test für eine nächste Version.",
+            ],
+            images: [],
+          },
+        ],
+      },
     },
     {
       title: "Faster Physics",
