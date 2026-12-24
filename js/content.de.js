@@ -140,9 +140,28 @@ const CONTENT_DE = {
      ----------------------------------------------------------------------- */
   projects: [
     {
+      title: "RoboTUM ATLAS: Künstliche Muskeln für Roboter",
+      category: "Robotik",
+      featured: false,
+      context: "roboTUM · Studentische Initiative an der Technischen Universität München",
+      period: "Nov. 2026 – heute",
+      summary:
+        "ATLAS erforscht künstliche Muskeln für Roboter. Das Konzept, der Braided-Rose Motor, ist ein flexibler Aktor aus geflochtenen leitfähigen und elastischen Elementen, anstelle von klassischem Motor und Getriebe. Ich bin Mitglied im Simulationsteam.",
+      points: [
+        "Konzept: Wenn Strom fließt, sollen elektromagnetische Kräfte im Geflecht den Aktor zusammenziehen, ähnlich wie bei einem Muskel. Die elastischen Teile halten ihn flexibel.",
+        "Ziel: ein leichter, robuster und günstiger Aktor für Roboter, die nah am Menschen arbeiten.",
+        "Meine Rolle: seit November 2026 Mitglied im Simulationsteam. Das geplante Simulationstool ist ANSYS.",
+      ],
+      tags: ["Künstliche Muskeln", "Elektromagnetische Aktoren", "Soft Robotics", "Simulation"],
+      links: [
+        { label: "Projektseite", url: "https://www.robotum.info/projects/atlas" },
+      ],
+      images: [],
+    },
+    {
       title: "Three Out of Forty",
       category: "KI & Software",
-      featured: true,
+      featured: false,
       context: "SiviHack 2026 · 24-Stunden-KI-Hackathon · Frankfurt am Main",
       period: "Sep. 2026",
       summary:

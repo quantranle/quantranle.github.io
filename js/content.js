@@ -217,9 +217,28 @@ const CONTENT = {
      ----------------------------------------------------------------------- */
   projects: [
     {
+      title: "RoboTUM ATLAS: Artificial Muscles for Robots",
+      category: "Robotics",
+      featured: false,
+      context: "roboTUM · Student initiative at the Technical University of Munich",
+      period: "Nov 2026 – Present",
+      summary:
+        "ATLAS explores artificial muscles for robots. Its concept, the Braided-Rose Motor, is a flexible actuator made of braided conductive and elastic elements, instead of a traditional motor and gearbox. I am a member of the simulation team.",
+      points: [
+        "Concept: when current flows, electromagnetic forces inside the braid should make the actuator contract, like a muscle. The elastic parts keep it flexible.",
+        "Goal: a light, robust and affordable actuator for robots that work close to people.",
+        "My role: member of the simulation team since November 2026. The planned simulation tool is ANSYS.",
+      ],
+      tags: ["Artificial muscles", "Electromagnetic actuators", "Soft robotics", "Simulation"],
+      links: [
+        { label: "Project page", url: "https://www.robotum.info/projects/atlas" },
+      ],
+      images: [],
+    },
+    {
       title: "Three Out of Forty",
       category: "AI & Software",
-      featured: true,
+      featured: false,
       context: "SiviHack 2026 · 24-hour AI hackathon · Frankfurt am Main",
       period: "Sep 2026",
       summary:
